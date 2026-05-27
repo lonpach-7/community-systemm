@@ -1,0 +1,7 @@
+▲ Next.js 16.2.6 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.100.34:3000
+- Environments: .env.local
+✓ Ready in 463ms
+Creating turbopack project { dir: 'C:\\Users\\mahli\\Desktop\\community-system', testMode: true }
+
