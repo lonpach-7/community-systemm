@@ -1,8 +1,7 @@
 'use server';
 
 import { redirect } from 'next/navigation';
-import { clearAdminSession, setAdminSession } from '@/src/lib/admin-auth';
-import { createSupabaseServerClient } from '@/src/lib/supabaseClient';
+import { clearAdminSession, setAdminSession, getAdminCredentials } from '@/src/lib/admin-auth';
 
 export interface LoginState {
   error?: string;
@@ -16,41 +15,18 @@ export async function loginAdmin(
   const password = String(formData.get('password') || '');
 
   try {
-    const supabase = createSupabaseServerClient();
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
+    const adminCreds = getAdminCredentials();
 
-    if (error || !data.user || !data.session?.access_token) {
+    if (email !== adminCreds.email.toLowerCase() || password !== adminCreds.password) {
       return { error: 'Invalid admin email or password.' };
     }
 
-    const authedSupabase = createSupabaseServerClient(
-      data.session.access_token
-    );
-    const { data: profile, error: profileError } = await authedSupabase
-      .from('users')
-      .select('id, email, role')
-      .eq('id', data.user.id)
-      .single();
-
-    if (profileError || profile?.role !== 'admin') {
-      return { error: 'This account is not authorized for admin access.' };
-    }
-
     await setAdminSession({
-      email: data.user.email || email,
+      email: adminCreds.email,
       role: 'admin',
-      userId: data.user.id,
-      accessToken: data.session.access_token,
     });
   } catch (error) {
-    const message =
-      error instanceof Error && error.message.includes('NEXT_PUBLIC_SUPABASE')
-        ? 'Supabase environment variables are not configured.'
-        : 'Unable to sign in right now.';
-    return { error: message };
+    return { error: 'Unable to sign in right now.' };
   }
   redirect('/admin/dashboard');
 }
