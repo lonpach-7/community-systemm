@@ -12,7 +12,7 @@ export default async function AdminLoginPage() {
         display: 'grid',
         placeItems: 'center',
         background: '#f7f8fb',
-        padding: 24,
+        padding: '16px',
       }}
     >
       <section
@@ -22,11 +22,17 @@ export default async function AdminLoginPage() {
           background: '#ffffff',
           border: '1px solid #e5e7eb',
           borderRadius: 8,
-          padding: 28,
+          padding: 'clamp(20px, 5vw, 28px)',
         }}
       >
-        <h1 style={{ fontSize: 28, marginBottom: 8 }}>Admin login</h1>
-        <p style={{ color: '#6b7280', marginBottom: 22 }}>
+        <h1 style={{ 
+          fontSize: 'clamp(24px, 6vw, 28px)', 
+          marginBottom: 8,
+          lineHeight: 1.3,
+        }}>
+          Admin login
+        </h1>
+        <p style={{ color: '#6b7280', marginBottom: 22, fontSize: '14px' }}>
           Public users do not need accounts. This area is for administrators only.
         </p>
         <LoginForm />

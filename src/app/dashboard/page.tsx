@@ -63,6 +63,7 @@ export default function DashboardPage() {
   const themeColors = getThemeColors(isDark);
   const [activeItem, setActiveItem] = useState('dashboard');
   const [forms, setForms] = useState<Form[]>(mockForms);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const handleCreateForm = () => {
     const newForm: Form = {
@@ -95,7 +96,12 @@ export default function DashboardPage() {
   return (
     <div className="app-shell" style={{ display: 'flex' }}>
       {/* Sidebar */}
-      <Sidebar activeItem={activeItem} onItemClick={setActiveItem} />
+      <Sidebar 
+        activeItem={activeItem} 
+        onItemClick={setActiveItem}
+        isMobileOpen={isMobileMenuOpen}
+        onMobileClose={() => setIsMobileMenuOpen(false)}
+      />
 
       {/* Main Content */}
       <div
@@ -110,6 +116,7 @@ export default function DashboardPage() {
         {/* Top Bar */}
         <TopBar
           onCreateForm={handleCreateForm}
+          onMobileMenuToggle={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         />
 
         {/* Page Content */}
@@ -189,7 +196,7 @@ export default function DashboardPage() {
                 style={{
                   backgroundColor: colors.primary,
                   borderRadius: '12px',
-                  padding: spacing[6],
+                  padding: spacing[5],
                   marginBottom: spacing[8],
                   color: 'white',
                   cursor: 'pointer',
@@ -208,15 +215,16 @@ export default function DashboardPage() {
                 <div
                   style={{
                     display: 'flex',
-                    alignItems: 'center',
+                    alignItems: 'flex-start',
                     justifyContent: 'space-between',
                     gap: spacing[4],
+                    flexWrap: 'wrap',
                   }}
                 >
-                  <div>
+                  <div style={{ flex: 1, minWidth: '200px' }}>
                     <h3
                       style={{
-                        fontSize: '22px',
+                        fontSize: 'clamp(18px, 5vw, 22px)',
                         fontWeight: 700,
                         margin: 0,
                         marginBottom: spacing[2],
@@ -243,6 +251,7 @@ export default function DashboardPage() {
                       justifyContent: 'center',
                       backgroundColor: 'rgba(255, 255, 255, 0.2)',
                       borderRadius: '12px',
+                      flexShrink: 0,
                     }}
                   >
                     <ClipboardList size={32} />
@@ -258,6 +267,8 @@ export default function DashboardPage() {
                     justifyContent: 'space-between',
                     alignItems: 'center',
                     marginBottom: spacing[4],
+                    gap: spacing[3],
+                    flexWrap: 'wrap',
                   }}
                 >
                   <h3
@@ -285,6 +296,7 @@ export default function DashboardPage() {
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: spacing[2],
+                      whiteSpace: 'nowrap',
                     }}
                     onMouseEnter={(e) => {
                       e.currentTarget.style.backgroundColor = colors.primaryDark;
@@ -294,7 +306,7 @@ export default function DashboardPage() {
                     }}
                   >
                     <Plus size={16} aria-hidden="true" />
-                    New Form
+                    <span style={{ display: 'inline' }}>New Form</span>
                   </button>
                 </div>
 

@@ -1,6 +1,6 @@
 ﻿'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import {
   BarChart3,
   ClipboardList,
@@ -12,6 +12,8 @@ import {
   Settings,
   Sun,
   TableProperties,
+  Menu,
+  X,
 } from 'lucide-react';
 import {
   spacing,
@@ -27,6 +29,8 @@ import { getThemeColors } from '@/lib/utils';
 interface SidebarProps {
   activeItem?: string;
   onItemClick?: (item: string) => void;
+  isMobileOpen?: boolean;
+  onMobileClose?: () => void;
 }
 
 const sidebarItems = [
@@ -41,79 +45,106 @@ const sidebarItems = [
 export function Sidebar({
   activeItem = 'dashboard',
   onItemClick,
+  isMobileOpen = false,
+  onMobileClose,
 }: SidebarProps) {
   return (
-    <div
-      className="app-sidebar"
-      style={{
-        width: '240px',
-        backgroundColor: colors.sidebar,
-        borderRight: '1px solid rgba(255, 255, 255, 0.08)',
-        padding: spacing[4],
-        display: 'flex',
-        flexDirection: 'column',
-        gap: spacing[2],
-        position: 'fixed',
-        left: 0,
-        top: '64px',
-        height: 'calc(100vh - 64px)',
-        overflowY: 'auto',
-      }}
-    >
-      {sidebarItems.map((item) => (
-        <button
-          key={item.id}
-          onClick={() => onItemClick?.(item.id)}
+    <>
+      {/* Mobile Overlay */}
+      {isMobileOpen && (
+        <div
+          className="app-sidebar-overlay mobile-open"
+          onClick={onMobileClose}
           style={{
-            padding: `${spacing[3]} ${spacing[3]}`,
-            backgroundColor:
-              activeItem === item.id
-                ? 'rgba(37, 99, 235, 0.16)'
-                : 'transparent',
-            color:
-              activeItem === item.id
-                ? '#FFFFFF'
-                : '#D1D5DB',
-            border: 'none',
-            borderRadius: borderRadius.sm,
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            gap: spacing[3],
-            fontSize: '14px',
-            fontWeight: activeItem === item.id ? 600 : 500,
-            transition: transitions.base,
-            fontFamily: 'inherit',
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            background: 'rgba(0, 0, 0, 0.5)',
+            zIndex: 999,
           }}
-          onMouseEnter={(e) => {
-            if (activeItem !== item.id) {
-              e.currentTarget.style.backgroundColor =
-                'rgba(255, 255, 255, 0.08)';
-              e.currentTarget.style.color = '#FFFFFF';
-            }
-          }}
-          onMouseLeave={(e) => {
-            if (activeItem !== item.id) {
-              e.currentTarget.style.backgroundColor =
-                'transparent';
-              e.currentTarget.style.color = '#D1D5DB';
-            }
-          }}
-        >
-          <item.Icon size={18} aria-hidden="true" />
-          {item.label}
-        </button>
-      ))}
-    </div>
+        />
+      )}
+      
+      {/* Sidebar */}
+      <div
+        className={`app-sidebar ${isMobileOpen ? 'mobile-open' : ''}`}
+        style={{
+          width: '240px',
+          backgroundColor: colors.sidebar,
+          borderRight: '1px solid rgba(255, 255, 255, 0.08)',
+          padding: spacing[4],
+          display: 'flex',
+          flexDirection: 'column',
+          gap: spacing[2],
+          position: 'fixed',
+          left: 0,
+          top: '64px',
+          height: 'calc(100vh - 64px)',
+          overflowY: 'auto',
+        }}
+      >
+        {sidebarItems.map((item) => (
+          <button
+            key={item.id}
+            onClick={() => {
+              onItemClick?.(item.id);
+              onMobileClose?.();
+            }}
+            style={{
+              padding: `${spacing[3]} ${spacing[3]}`,
+              backgroundColor:
+                activeItem === item.id
+                  ? 'rgba(37, 99, 235, 0.16)'
+                  : 'transparent',
+              color:
+                activeItem === item.id
+                  ? '#FFFFFF'
+                  : '#D1D5DB',
+              border: 'none',
+              borderRadius: borderRadius.sm,
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              gap: spacing[3],
+              fontSize: '14px',
+              fontWeight: activeItem === item.id ? 600 : 500,
+              transition: transitions.base,
+              fontFamily: 'inherit',
+            }}
+            onMouseEnter={(e) => {
+              if (activeItem !== item.id) {
+                e.currentTarget.style.backgroundColor =
+                  'rgba(255, 255, 255, 0.08)';
+                e.currentTarget.style.color = '#FFFFFF';
+              }
+            }}
+            onMouseLeave={(e) => {
+              if (activeItem !== item.id) {
+                e.currentTarget.style.backgroundColor =
+                  'transparent';
+                e.currentTarget.style.color = '#D1D5DB';
+              }
+            }}
+          >
+            <item.Icon size={18} aria-hidden="true" />
+            <span style={{ whiteSpace: 'nowrap' }}>{item.label}</span>
+          </button>
+        ))}
+      </div>
+    </>
   );
 }
 
 interface TopBarProps {
   onCreateForm?: () => void;
+  onMobileMenuToggle?: () => void;
 }
 
 export function TopBar({
   onCreateForm,
+  onMobileMenuToggle,
 }: TopBarProps) {
   const { isDark, toggleTheme } = useTheme();
   const themeColors = getThemeColors(isDark);
@@ -128,13 +159,31 @@ export function TopBar({
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        padding: `0 ${spacing[6]}`,
+        padding: `0 ${spacing[4]}`,
         position: 'sticky',
         top: 0,
         zIndex: 100,
         boxShadow: shadows.sm,
+        gap: spacing[4],
       }}
     >
+      {/* Mobile Menu Button */}
+      <button
+        className="mobile-menu-button"
+        onClick={onMobileMenuToggle}
+        style={{
+          display: 'none',
+          background: 'none',
+          border: 'none',
+          cursor: 'pointer',
+          padding: spacing[2],
+          color: themeColors.text.primary,
+        }}
+        aria-label="Toggle menu"
+      >
+        <Menu size={24} aria-hidden="true" />
+      </button>
+
       {/* Left - Logo */}
       <div
         style={{
@@ -144,10 +193,11 @@ export function TopBar({
           display: 'flex',
           alignItems: 'center',
           gap: spacing[2],
+          minWidth: 'max-content',
         }}
       >
         <ClipboardList size={24} aria-hidden="true" />
-        FormFlow
+        <span style={{ display: 'inline', whiteSpace: 'nowrap' }}>FormFlow</span>
       </div>
 
       {/* Center - Search */}
@@ -156,9 +206,8 @@ export function TopBar({
         style={{
           flex: 1,
           maxWidth: '400px',
-          marginLeft: spacing[8],
-          marginRight: spacing[8],
           position: 'relative',
+          display: 'none',
         }}
       >
         <Search
@@ -194,7 +243,8 @@ export function TopBar({
         style={{
           display: 'flex',
           alignItems: 'center',
-          gap: spacing[4],
+          gap: spacing[3],
+          marginLeft: 'auto',
         }}
       >
         {onCreateForm && (
@@ -214,6 +264,7 @@ export function TopBar({
               display: 'inline-flex',
               alignItems: 'center',
               gap: spacing[2],
+              whiteSpace: 'nowrap',
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.backgroundColor = colors.primaryDark;
@@ -225,7 +276,7 @@ export function TopBar({
             }}
           >
             <Plus size={16} aria-hidden="true" />
-            Create Form
+            <span style={{ display: 'inline' }}>New</span>
           </button>
         )}
 
@@ -265,6 +316,7 @@ export function TopBar({
             fontSize: '16px',
             fontWeight: 600,
             cursor: 'pointer',
+            flexShrink: 0,
           }}
         >
           F

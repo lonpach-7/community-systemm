@@ -1,46 +1,47 @@
-// Design System Constants
+// Design System Constants - Google Forms Inspired
 
 export const colors = {
-  // Primary
-  primary: '#2563EB',
-  primaryLight: '#EFF6FF',
-  primaryDark: '#1E40AF',
+  // Google Forms Primary Colors
+  primary: '#673AB7', // Primary Purple
+  primaryHover: '#5E35B1', // Primary Hover
+  primaryLight: '#F3EFFF', // Light Purple Background
+  primaryBorder: '#D1C4E9', // Accent Purple Border
   
-  // Light theme
+  // Light theme (Google Forms style)
   light: {
-    background: '#F9FAFB',
+    background: '#F8F9FA',
     card: '#FFFFFF',
-    border: '#E5E7EB',
+    border: '#E0E0E0',
     text: {
-      primary: '#111827',
-      secondary: '#6B7280',
+      primary: '#202124',
+      secondary: '#5F6368',
       tertiary: '#9CA3AF',
     },
     shadow: 'rgba(15, 23, 42, 0.08)',
-    hover: '#F3F4F6',
-    focus: 'rgba(37, 99, 235, 0.12)',
+    hover: '#F8F9FA',
+    focus: 'rgba(103, 58, 183, 0.12)',
   },
   
   // Dark theme
   dark: {
-    background: '#0F172A',
-    card: '#111827',
-    border: '#243244',
+    background: '#121212',
+    card: '#1E1E1E',
+    border: '#333333',
     text: {
-      primary: '#E5E7EB',
-      secondary: '#D1D5DB',
-      tertiary: '#9CA3AF',
+      primary: '#E8EAED',
+      secondary: '#9AA0A6',
+      tertiary: '#70757A',
     },
     shadow: 'rgba(0, 0, 0, 0.4)',
-    hover: '#1F2937',
-    focus: 'rgba(37, 99, 235, 0.24)',
+    hover: '#262626',
+    focus: 'rgba(103, 58, 183, 0.24)',
   },
   
   // Status
-  success: '#10B981',
-  error: '#EF4444',
-  warning: '#F59E0B',
-  info: '#2563EB',
+  success: '#34A853',
+  error: '#EA4335',
+  warning: '#FBBC04',
+  info: '#673AB7',
   sidebar: '#111827',
   sidebarAlt: '#0F172A',
 };
@@ -63,17 +64,18 @@ export const spacing = {
 
 export const borderRadius = {
   sm: '8px',
-  md: '10px',
-  lg: '12px',
+  md: '12px',
+  lg: '14px',
+  xl: '16px',
   full: '9999px',
 };
 
 export const shadows = {
   sm: '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
-  md: '0 6px 16px -12px rgba(15, 23, 42, 0.35)',
-  lg: '0 14px 28px -22px rgba(15, 23, 42, 0.45)',
-  xl: '0 24px 48px -32px rgba(15, 23, 42, 0.55)',
-  focus: '0 0 0 3px rgba(37, 99, 235, 0.14)',
+  md: '0 2px 4px rgba(0, 0, 0, 0.08)',
+  lg: '0 4px 6px rgba(0, 0, 0, 0.1)',
+  xl: '0 8px 12px rgba(0, 0, 0, 0.12)',
+  focus: '0 0 0 3px rgba(103, 58, 183, 0.14)',
 };
 
 export const typography = {
